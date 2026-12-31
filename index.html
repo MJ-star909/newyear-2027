@@ -13,6 +13,9 @@
       --pink: #ff4fd8;
       --green: #39ff14;
       --gold: #ffd700;
+      --violet: #a855f7;
+      --rose: #ff3cac;
+      --mint: #00f5d4;
       --font-ui: "Orbitron", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-mono: "Consolas", "SFMono-Regular", "Menlo", monospace;
     }
@@ -141,6 +144,14 @@
       border-color: rgba(57, 255, 20, 0.38);
       box-shadow: 0 8px 30px rgba(57, 255, 20, 0.12);
     }
+    .card.fuyuanyu {
+      border-color: rgba(255, 215, 0, 0.44);
+      box-shadow: 0 8px 30px rgba(168, 85, 247, 0.16);
+    }
+    .card.hejiamin {
+      border-color: rgba(255, 60, 172, 0.44);
+      box-shadow: 0 8px 30px rgba(0, 245, 212, 0.14);
+    }
 
     .card-tag {
       font-family: var(--font-mono);
@@ -151,6 +162,8 @@
     .friend .card-tag { color: var(--cyan); }
     .sister .card-tag { color: var(--pink); }
     .brother .card-tag { color: var(--green); }
+    .fuyuanyu .card-tag { color: var(--gold); }
+    .hejiamin .card-tag { color: var(--rose); }
 
     .card h2 {
       font-size: 21px;
@@ -204,6 +217,8 @@
     .friend .input-wrap input:focus { border-color: var(--cyan); box-shadow: 0 0 10px rgba(0, 245, 255, 0.35); }
     .sister .input-wrap input:focus { border-color: var(--pink); box-shadow: 0 0 10px rgba(255, 79, 216, 0.35); }
     .brother .input-wrap input:focus { border-color: var(--green); box-shadow: 0 0 10px rgba(57, 255, 20, 0.35); }
+    .fuyuanyu .input-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 215, 0, 0.35); }
+    .hejiamin .input-wrap input:focus { border-color: var(--mint); box-shadow: 0 0 10px rgba(0, 245, 212, 0.35); }
 
     .actions {
       display: grid;
@@ -242,6 +257,14 @@
     .brother .btn.primary {
       background: linear-gradient(135deg, rgba(57, 255, 20, 0.28), rgba(0, 245, 255, 0.28));
       border-color: var(--green);
+    }
+    .fuyuanyu .btn.primary {
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.30), rgba(255, 215, 0, 0.28));
+      border-color: var(--gold);
+    }
+    .hejiamin .btn.primary {
+      background: linear-gradient(135deg, rgba(255, 60, 172, 0.34), rgba(0, 245, 212, 0.28));
+      border-color: var(--rose);
     }
 
     .toast {
@@ -343,6 +366,44 @@
           <button class="btn" type="button" data-copy="brother">复制链接</button>
         </div>
       </article>
+
+      <article class="card fuyuanyu">
+        <div class="card-tag">STAR.LINK // EXCLUSIVE 01</div>
+        <h2>致 符元钰 · 极光鎏金版</h2>
+        <p>极光青 × 鎏金香槟 × 霓虹紫罗兰星穹配色，专属星芒超频爆与 3D 双全息环，循环点亮「致 符元钰」「万事胜意」。</p>
+        <div class="tags">
+          <span class="chip">专属星芒超频爆</span>
+          <span class="chip">极光鎏金星穹</span>
+          <span class="chip">定制祝福语</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-fuyuanyu">可选覆盖昵称 (?to=昵称，留空为符元钰)</label>
+          <input id="name-fuyuanyu" type="text" maxlength="10" placeholder="留空默认：符元钰" />
+        </div>
+        <div class="actions">
+          <a id="open-fuyuanyu" class="btn primary" href="fuyuanyu.html">立即预览</a>
+          <button class="btn" type="button" data-copy="fuyuanyu">复制链接</button>
+        </div>
+      </article>
+
+      <article class="card hejiamin">
+        <div class="card-tag">PRISM.LINK // EXCLUSIVE 02</div>
+        <h2>致 何佳敏 · 霓虹幻彩版</h2>
+        <p>霓虹玫粉 × 极光电青 × 星耀香槟金幻彩夜空，专属 3D 霓虹爱心星轨烟花，循环点亮「致 何佳敏」「永远闪耀」。</p>
+        <div class="tags">
+          <span class="chip">专属霓虹爱心弹</span>
+          <span class="chip">幻彩极光夜空</span>
+          <span class="chip">定制祝福语</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-hejiamin">可选覆盖昵称 (?to=昵称，留空为何佳敏)</label>
+          <input id="name-hejiamin" type="text" maxlength="10" placeholder="留空默认：何佳敏" />
+        </div>
+        <div class="actions">
+          <a id="open-hejiamin" class="btn primary" href="hejiamin.html">立即预览</a>
+          <button class="btn" type="button" data-copy="hejiamin">复制链接</button>
+        </div>
+      </article>
     </section>
 
     <footer>
@@ -361,6 +422,8 @@
         { key: "friend", file: "friend.html" },
         { key: "sister", file: "sister.html" },
         { key: "brother", file: "brother.html" },
+        { key: "fuyuanyu", file: "fuyuanyu.html" },
+        { key: "hejiamin", file: "hejiamin.html" },
       ];
 
       const toastEl = document.getElementById("toast");
