@@ -352,7 +352,7 @@
 <div class="hint-wrap ui-chrome">
   <div id="hintPill" class="needs-audio" role="button" tabindex="0">
     <span class="hint-spark"></span>
-    <span id="hintText">轻点开启星海轻音乐与烟花 · 长按蓄力齐放 · 拖动看 3D 鲸鱼</span>
+    <span id="hintText">轻点开轻音乐与烟花 · 长按齐放 · 拖动看鲸鱼</span>
   </div>
 </div>
 
@@ -383,7 +383,7 @@
   </div>
 </div>
 
-<audio id="bgm" src="clip.mp3" loop playsinline webkit-playsinline preload="auto"></audio>
+<audio id="bgm" src="clip.mp3?v=3" loop playsinline webkit-playsinline preload="auto"></audio>
 
 <script>
 (() => {
@@ -439,13 +439,20 @@
   resize();
   if (!FILM_MODE) window.addEventListener("resize", resize);
 
-  // Background image loading
+  // Background & high-resolution extracted whale artwork loading
   const bgImg = new Image();
+  const whaleImg = new Image();
   let bgLoaded = false;
+  let whaleLoaded = false;
+  function updateReady() { window.__ready = bgLoaded && whaleLoaded; }
   bgImg.decoding = "async";
-  bgImg.onload = () => { bgLoaded = true; window.__ready = true; };
-  bgImg.onerror = () => { window.__ready = true; };
+  bgImg.onload = () => { bgLoaded = true; updateReady(); };
+  bgImg.onerror = () => { bgLoaded = true; updateReady(); };
   bgImg.src = "bg.webp";
+  whaleImg.decoding = "async";
+  whaleImg.onload = () => { whaleLoaded = true; whale.prepareShimmer(); updateReady(); };
+  whaleImg.onerror = () => { whaleLoaded = true; updateReady(); };
+  whaleImg.src = "whale.webp?v=3";
 
   // Offscreen radial glow sprites (ZERO shadowBlur in particle loops!)
   function makeGlowSprite(stops) {
@@ -569,13 +576,13 @@
       audioMuteX.style.display = playing ? "none" : "";
       if (playing) {
         hintPill.classList.remove("needs-audio");
-        hintText.textContent = "轻点放 3D 烟花 · 长按蓄力齐放 · 拖动环绕鲸鱼";
+        hintText.textContent = "轻点放 3D 烟花 · 长按齐放 · 拖动看鲸鱼";
       } else if (this.userMuted) {
         hintPill.classList.remove("needs-audio");
-        hintText.textContent = "音乐已静音 · 点右上角可重开轻音乐";
+        hintText.textContent = "音乐已静音 · 点右上角重开轻音乐";
       } else {
         hintPill.classList.add("needs-audio");
-        hintText.textContent = "轻点开启星海轻音乐与烟花 · 长按蓄力齐放 · 拖动看 3D 鲸鱼";
+        hintText.textContent = "轻点开轻音乐与烟花 · 长按齐放 · 拖动看鲸鱼";
       }
     },
 
@@ -873,37 +880,51 @@
     else riverFlash.magenta = Math.min(1.4, riverFlash.magenta + amt);
   }
 
-  // ===================== 3D DYNAMIC AI CYBER HUMPBACK WHALE =====================
+  // ===================== 2.5D / 3D SKELETAL WARP AI STARSEA WHALE =====================
   class CyberLeviathan3D {
     constructor() {
-      this.segs = 38;
-      this.rings = 16;
+      this.strips = 56;
       this.pulseT = 0;
       this.resonance = 0;
       this.resonanceWave = -1;
-      this.innerStars = [];
-      for (let i = 0; i < 230; i++) {
-        const u = Math.pow(rng(), 0.9) * 0.96 + 0.02;
-        const theta = rng() * Math.PI * 2;
-        const rr = Math.pow(rng(), 0.55) * 0.94;
-        this.innerStars.push({
-          u, theta, rr,
-          phase: rng() * Math.PI * 2,
-          size: randRange(1.0, 2.8),
-          col: rng() > 0.65 ? "gold" : (rng() > 0.35 ? "cyan" : "magenta")
+      // Offscreen silhouette shimmer buffer for silky AI neural energy wave masked to whale.webp
+      this.shimCanvas = document.createElement("canvas");
+      this.shimCtx = this.shimCanvas.getContext("2d");
+      this.shimReady = false;
+      // Ethereal drifting stardust sparks emitted along whale dorsal ridge & fin/fluke tips
+      this.auraMotes = [];
+      for (let i = 0; i < 42; i++) {
+        this.auraMotes.push({
+          u: randRange(0.06, 0.96),
+          v: randRange(0.12, 0.84),
+          phase: randRange(0, Math.PI * 2),
+          speed: randRange(0.8, 2.2),
+          size: randRange(1.0, 2.6),
+          col: rng() > 0.58 ? "gold" : (rng() > 0.45 ? "cyan" : "magenta")
         });
       }
-      // Subtle neural synapse points scattered on body shell
-      this.synapses = [];
-      for (let i = 0; i < 64; i++) {
-        this.synapses.push({
-          si: Math.floor(lerp(3, this.segs - 4, rng())),
-          ri: Math.floor(rng() * this.rings),
-          phase: rng() * Math.PI * 2
+      // Subtle AI constellation nodes floating gracefully right above the whale's back
+      this.aiNodes = [];
+      for (let i = 0; i < 16; i++) {
+        this.aiNodes.push({
+          u: lerp(0.12, 0.90, i / 15) + randRange(-0.02, 0.02),
+          v: randRange(0.06, 0.36) + (i % 3 === 0 ? 0.16 : 0),
+          phase: randRange(0, Math.PI * 2),
+          col: i % 3 === 0 ? "gold" : (i % 2 === 0 ? "cyan" : "magenta")
         });
       }
-      this.trails = [[], [], [], []]; // left pec tip, right pec tip, left fluke tip, right fluke tip
-      this.screenCenter = { x: 0, y: 0, r: 160 };
+      // Trails anchored to REAL extracted whale fin & tail fluke tips (normalized inside 941x535 sprite!)
+      this.trails = [[], [], []]; // [upper fluke tip, lower fluke tip, foreground pec fin tip]
+      this.screenCenter = { x: 0, y: 0, r: 180 };
+    }
+
+    prepareShimmer() {
+      if (!whaleLoaded || !whaleImg.naturalWidth) return;
+      const w = Math.min(470, whaleImg.naturalWidth);
+      const h = Math.round(whaleImg.naturalHeight * (w / whaleImg.naturalWidth));
+      this.shimCanvas.width = w;
+      this.shimCanvas.height = h;
+      this.shimReady = true;
     }
 
     triggerResonance() {
@@ -911,433 +932,246 @@
       this.resonanceWave = 0.0;
     }
 
-    // Humpback whale anatomical profile radius (rx width, ry height, yOff vertical arch)
-    profile(u) {
-      // u = 0 (rostrum tip) -> 1 (tail fluke base)
-      let rx, ry, yOff = 0;
-      if (u < 0.26) {
-        const k = u / 0.26;
-        const s = Math.pow(Math.sin(k * Math.PI * 0.5), 0.76);
-        rx = lerp(0.022, 0.148, s);
-        ry = lerp(0.018, 0.122, Math.pow(s, 0.88));
-        yOff = -0.022 * (1 - k);
-      } else if (u < 0.52) {
-        const k = (u - 0.26) / 0.26;
-        rx = lerp(0.148, 0.105, k * k * 0.7 + k * 0.3);
-        ry = lerp(0.122, 0.088, k);
-        yOff = Math.sin(k * Math.PI) * 0.014;
-      } else {
-        const k = (u - 0.52) / 0.48;
-        rx = lerp(0.105, 0.019, Math.pow(k, 0.72));
-        ry = lerp(0.088, 0.026, Math.pow(k, 0.78));
-        // Classic graceful arch dropping slightly into tail stock then sweeping up
-        yOff = -Math.sin(k * Math.PI) * 0.015 + Math.pow(k, 1.9) * 0.025;
-      }
-      return { rx, ry, yOff };
-    }
-
-    // Rotate 3D point by local whale attitude + user camera drag
-    project(lx, ly, lz, state, m) {
-      // Local swimming attitude (head points along -X to match asset-45 iconic left-upward pose!)
-      let x = lx, y = ly, z = lz;
-      // Roll around X
-      const cr = Math.cos(state.roll), sr = Math.sin(state.roll);
-      let y1 = y * cr - z * sr;
-      let z1 = y * sr + z * cr;
-      y = y1; z = z1;
-      // Pitch around Z (positive tilts nose upward on left side)
-      const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
-      let x1 = x * cp - y * sp;
-      y1 = x * sp + y * cp;
-      x = x1; y = y1;
-      // Yaw around Y
-      const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
-      x1 = x * cy + z * sy;
-      z1 = -x * sy + z * cy;
-      x = x1; z = z1;
-
-      // User camera orbit offset
-      const cy2 = Math.cos(cam.yaw * 0.65), sy2 = Math.sin(cam.yaw * 0.65);
-      x1 = x * cy2 + z * sy2;
-      z1 = -x * sy2 + z * cy2;
-      x = x1; z = z1;
-
-      const cx2 = Math.cos(cam.pitch * 0.45), sx2 = Math.sin(cam.pitch * 0.45);
-      y1 = y * cx2 - z * sx2;
-      z1 = y * sx2 + z * cx2;
-      y = y1; z = z1;
-
-      // World perspective projection (cleanly framed with breathing margin!)
-      const fov = 2.85;
-      const depth = fov + z;
-      const s = fov / Math.max(0.48, depth);
-      const scale = m.drawW * 0.68 * state.scale;
-      const cx = m.drawX + m.drawW * state.cx + cam.yaw * -16;
-      const cyScreen = m.drawY + m.drawH * state.cy + cam.pitch * -12;
-
-      return {
-        x: cx + x * scale * s,
-        y: cyScreen + y * scale * s,
-        z,
-        s
-      };
-    }
-
-    spineOffset(u, t, energy) {
-      // Smooth traveling S-wave stronger toward tail, subtle and organic
-      const amp = (0.008 + 0.088 * Math.pow(u, 1.9)) * (1 + energy * 0.22);
-      const waveY = Math.sin(t * 2.05 - u * 4.0) * amp;
-      const waveZ = Math.sin(t * 1.05 - u * 3.0) * amp * 0.42;
-      return { dy: waveY, dz: waveZ };
-    }
-
     update(dt, t) {
       this.pulseT = t;
-      this.resonance = Math.max(0, this.resonance - dt * 0.65);
+      this.resonance = Math.max(0, this.resonance - dt * 0.58);
       if (this.resonanceWave >= 0) {
-        this.resonanceWave += dt * 1.05;
-        if (this.resonanceWave > 1.35) this.resonanceWave = -1;
+        this.resonanceWave += dt * 0.92;
+        if (this.resonanceWave > 1.38) this.resonanceWave = -1;
       }
     }
 
     computeState(t, phaseInfo) {
-      // Iconic graceful pose cleanly centered inside the golden stardust ring of bg.webp
-      let baseCx = 0.445 + Math.sin(t * 0.34) * 0.02;
-      let baseCy = 0.468 + Math.sin(t * 0.55) * 0.014;
-      let baseYaw = Math.sin(t * 0.29) * 0.22 - 0.12;
-      let basePitch = 0.24 + Math.sin(t * 0.44) * 0.05; // positive Z rotation lifts LEFT nose gracefully UPWARD!
-      let baseRoll = -0.18 + Math.cos(t * 0.36) * 0.06;
-      let scale = 1.0;
+      // Positioned faithfully inside the golden stardust ring of bg.webp
+      // (asset45 natural whale center: cx=0.500, cy=0.5057, nw=1.000, nh=0.320)
+      let baseCx = 0.50 + Math.sin(t * 0.36) * 0.018;
+      let baseCy = 0.502 + Math.sin(t * 0.58) * 0.013;
+      let yaw = Math.sin(t * 0.31) * 0.16 + cam.yaw * 0.55;
+      let pitch = Math.sin(t * 0.48) * 0.035 + cam.pitch * 0.32;
+      let scale = 0.93;
 
       if (phaseInfo.mode === "film-intro") {
         const p = smoothstep(0, 5.2, t);
-        baseCx = lerp(0.58, 0.47, p) + Math.sin(t * 0.35) * 0.012;
-        baseCy = lerp(0.495, 0.468, p) + Math.sin(t * 0.6) * 0.01;
-        baseYaw = lerp(0.32, -0.12, p);
-        basePitch = lerp(0.14, 0.25, p);
-        scale = lerp(0.88, 1.02, p);
+        baseCx = lerp(0.56, 0.50, p) + Math.sin(t * 0.36) * 0.010;
+        baseCy = lerp(0.525, 0.502, p) + Math.sin(t * 0.62) * 0.010;
+        yaw = lerp(0.22, 0.0, p) + Math.sin(t * 0.35) * 0.08;
+        pitch = lerp(-0.04, 0.02, p);
+        scale = lerp(0.84, 0.94, p);
       } else if (phaseInfo.mode === "countdown") {
         const urgency = 1 - clamp(phaseInfo.remaining / phaseInfo.total, 0, 1);
-        basePitch = lerp(0.22, 0.30, urgency) + Math.sin(t * 1.6) * 0.02;
-        baseCy = lerp(0.468, 0.482, urgency * 0.4) + Math.sin(t * 0.8) * 0.01;
-        scale = lerp(0.98, 1.04, urgency);
+        pitch += lerp(0.0, 0.045, urgency) + Math.sin(t * 1.4) * 0.012;
+        baseCy += Math.sin(t * 0.7) * 0.008;
+        scale = lerp(0.92, 0.96, urgency);
       } else if (phaseInfo.mode === "celebrate") {
-        const burstLift = smoothstep(0, 1.2, phaseInfo.sinceZero) * (1 - smoothstep(2.5, 6.5, phaseInfo.sinceZero));
-        basePitch += burstLift * 0.07;
+        const burstLift = smoothstep(0, 1.1, phaseInfo.sinceZero) * (1 - smoothstep(2.8, 7.2, phaseInfo.sinceZero));
         baseCy -= burstLift * 0.018;
-        scale = 1.0 + burstLift * 0.05 + this.resonance * 0.03;
+        pitch += burstLift * 0.042;
+        scale = 0.94 + burstLift * 0.035 + this.resonance * 0.02;
       }
 
-      return { cx: baseCx, cy: baseCy, yaw: baseYaw, pitch: basePitch, roll: baseRoll, scale };
+      return { cx: baseCx, cy: baseCy, yaw, pitch, scale };
+    }
+
+    // Smooth traveling swimming S-wave along whale length u ∈ [0,1] (0=nose, 1=tail fluke)
+    waveY(u, t, energy) {
+      // Calm majestic head, increasingly sweeping body arch & fluke wave toward tail
+      const env = 0.003 + Math.pow(clamp(u, 0, 1), 1.85) * 0.068;
+      const amp = env * (1 + energy * 0.25);
+      return Math.sin(t * 1.85 - u * 4.35) * amp + Math.sin(t * 0.92 - u * 2.1) * amp * 0.22;
+    }
+
+    // Compute warped destination screen coords for any normalized point (u, v) on whale.webp
+    mapPoint(u, v, state, m, drawW, drawH, energy, t) {
+      const cx = m.drawX + m.drawW * state.cx + cam.yaw * -20;
+      const cy = m.drawY + m.drawH * state.cy + cam.pitch * -14;
+
+      // Local centered coords (-0.5..0.5)
+      const lx = u - 0.5;
+      const ly = v - 0.5;
+
+      // Organic 3D curvature depth (whale bends gracefully as it turns!)
+      const turnBend = state.yaw * 0.26;
+      const zBody = Math.sin(u * Math.PI * 2.0) * turnBend + Math.sin(t * 1.1 - u * 3.1) * (0.045 * u);
+      const fov = 2.4;
+      const persp = fov / Math.max(0.72, fov + zBody);
+
+      // Gentle pitch rotation around whale center
+      const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      // Slight yaw horizontal compression + perspective
+      const yawScaleX = Math.cos(state.yaw * 0.48);
+
+      const wx = lx * drawW * yawScaleX * persp;
+      // Add graceful breathing expand/contract across torso + swimming vertical wave
+      const breath = 1.0 + Math.sin(t * 1.35) * 0.018 * Math.sin(u * Math.PI);
+      // Gentle localized pectoral fin rowing flex on lower-mid body (x 0.34..0.67, y > 0.52)
+      const finMask = smoothstep(0.32, 0.44, u) * (1 - smoothstep(0.62, 0.72, u)) * smoothstep(0.50, 0.85, v);
+      const finRow = finMask * Math.sin(t * 1.45 - 0.4) * drawH * 0.042;
+      const wy = ly * drawH * persp * breath + this.waveY(u, t, energy) * drawH * 1.15 + finRow;
+
+      // Rotate gently by pitch
+      const rx = wx * cp + wy * sp;
+      const ry = -wx * sp + wy * cp;
+      return { x: cx + rx, y: cy + ry, persp, z: zBody };
     }
 
     draw(t, m, phaseInfo) {
+      if (!whaleLoaded || !whaleImg.naturalWidth) return;
       const state = this.computeState(t, phaseInfo);
-      const energy = this.resonance + (phaseInfo.mode === "celebrate" ? 0.3 : 0);
-      const bodyLen = 0.96;
+      const energy = this.resonance + (phaseInfo.mode === "celebrate" ? 0.25 : 0);
 
-      // Record approximate screen center for tap-to-resonate hit test
-      const centerP = this.project(0, 0, 0, state, m);
-      this.screenCenter = { x: centerP.x, y: centerP.y, r: m.drawW * 0.28 };
+      // Match natural aspect of extracted whale.webp while keeping full nose-to-fluke inside narrow phones!
+      const fitW = Math.min(m.drawW * 0.99, W * 0.98);
+      const baseW = fitW * state.scale;
+      const baseH = baseW * (whaleImg.naturalHeight / whaleImg.naturalWidth);
 
-      // Build 3D grid vertices
-      const grid = [];
-      for (let i = 0; i <= this.segs; i++) {
-        const u = i / this.segs;
-        const { rx, ry, yOff } = this.profile(u);
-        const { dy, dz } = this.spineOffset(u, t, energy);
-        const xBase = (u - 0.5) * bodyLen;
-        const ring = [];
-        for (let j = 0; j <= this.rings; j++) {
-          const theta = (j / this.rings) * Math.PI * 2;
-          // Humpback tubercle bumps along dorsal nose ridge
-          const tubercle = (u < 0.24 && Math.abs(Math.sin(theta - Math.PI * 0.5)) > 0.72)
-            ? 0.006 * Math.sin(u * 95) : 0;
-          const ly = yOff + dy + Math.sin(theta) * (ry + tubercle);
-          const lz = dz + Math.cos(theta) * rx;
-          const p = this.project(xBase, ly, lz, state, m);
-          ring.push({ x: p.x, y: p.y, z: p.z, s: p.s, theta, u });
-        }
-        grid.push(ring);
-      }
+      const centerP = this.mapPoint(0.46, 0.48, state, m, baseW, baseH, energy, t);
+      this.screenCenter = { x: centerP.x, y: centerP.y, r: baseW * 0.34 };
 
-      // Painter-sorted translucent neon body quads
-      const quads = [];
-      const pulseCenter = (t * 0.38) % 1.35 - 0.15;
-      for (let i = 0; i < this.segs; i++) {
-        const u = (i + 0.5) / this.segs;
-        const ambientPulse = Math.exp(-Math.pow((u - pulseCenter) / 0.12, 2));
-        const resPulse = this.resonanceWave >= 0
-          ? Math.exp(-Math.pow((u - this.resonanceWave) / 0.11, 2)) * (0.6 + this.resonance * 0.9)
-          : 0;
-        const neuralBoost = Math.max(ambientPulse * 0.55, resPulse);
-
-        for (let j = 0; j < this.rings; j++) {
-          const a = grid[i][j];
-          const b = grid[i + 1][j];
-          const c = grid[i + 1][j + 1];
-          const d = grid[i][j + 1];
-          const avgZ = (a.z + b.z + c.z + d.z) * 0.25;
-          const sinT = Math.sin((j + 0.5) / this.rings * Math.PI * 2); // -1 dorsal, +1 belly
-
-          // 2D cross product for facing / rim Fresnel cue
-          const ex1 = b.x - a.x, ey1 = b.y - a.y;
-          const ex2 = d.x - a.x, ey2 = d.y - a.y;
-          const cross = ex1 * ey2 - ey1 * ex2;
-          const rim = clamp(1 - Math.abs(cross) / (m.drawW * 0.0022 + 1), 0, 1);
-
-          quads.push({ a, b, c, d, avgZ, u, j, sinT, rim, neuralBoost });
-        }
-      }
-      quads.sort((p, q) => q.avgZ - p.avgZ);
-
-      // Compute soft halo behind whale matching asset-45
+      // 1. Soft breathing nebula aura behind the whale (synced to fireworks flashes!)
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      drawGlow(SPRITES.violet, centerP.x, centerP.y + m.drawH * 0.01, m.drawW * 0.42, 0.26 + this.resonance * 0.18);
-      drawGlow(SPRITES.cyan, centerP.x - m.drawW * 0.14, centerP.y - m.drawH * 0.04, m.drawW * 0.28, 0.22 + this.resonance * 0.15);
-      drawGlow(SPRITES.peach, centerP.x - m.drawW * 0.18, centerP.y + m.drawH * 0.03, m.drawW * 0.22, 0.18);
+      const fCyan = riverFlash.cyan * 0.14;
+      const fMag = riverFlash.magenta * 0.12;
+      const fGold = riverFlash.gold * 0.12;
+      drawGlow(SPRITES.violet, centerP.x, centerP.y, baseW * 0.46, 0.18 + this.resonance * 0.16 + fMag);
+      drawGlow(SPRITES.cyan, centerP.x - baseW * 0.16, centerP.y - baseH * 0.12, baseW * 0.30, 0.16 + this.resonance * 0.14 + fCyan);
+      drawGlow(SPRITES.peach, centerP.x - baseW * 0.20, centerP.y + baseH * 0.06, baseW * 0.24, 0.14 + fGold);
       ctx.restore();
 
-      // Render whale body shell
+      // 2. Render full-resolution whale.webp with 56 silky overlapping 2.5D warped strips!
+      const sw = whaleImg.naturalWidth;
+      const sh = whaleImg.naturalHeight;
+      const N = this.strips;
+      const sliceSrcW = sw / N;
+      const srcBleed = 1.4; // eliminates any hairline subpixel seam between slices
+
       ctx.save();
-      for (const q of quads) {
-        const { a, b, c, d, u, j, sinT, rim, neuralBoost } = q;
-        let r, g, bl, alpha;
-        if (sinT < -0.15) {
-          // Dorsal electric cyan -> indigo
-          const k = smoothstep(-0.15, -1, sinT);
-          r = lerp(52, 42, k);
-          g = lerp(110, 238, k);
-          bl = lerp(245, 255, k);
-          alpha = 0.22 + k * 0.28 + rim * 0.26;
-        } else if (sinT > 0.22 && u < 0.56) {
-          // Warm golden-peach pleated throat belly!
-          const pleat = 0.5 + 0.5 * Math.sin(j * 3.14159);
-          const k = smoothstep(0.22, 0.95, sinT) * (1 - smoothstep(0.4, 0.56, u));
-          r = lerp(190, 255, k);
-          g = lerp(75, 168 + pleat * 42, k);
-          bl = lerp(235, 118 + pleat * 45, k);
-          alpha = 0.24 + k * 0.32 + rim * 0.18;
-        } else {
-          // Translucent cyber violet/magenta flanks
-          const k = smoothstep(0.2, 0.85, u);
-          r = lerp(128, 224, k);
-          g = lerp(68, 72, k);
-          bl = lerp(245, 255, k);
-          alpha = 0.17 + rim * 0.24;
+      for (let i = 0; i < N; i++) {
+        const u0 = i / N;
+        const u1 = (i + 1) / N;
+        const uMid = (u0 + u1) * 0.5;
+
+        const pTop0 = this.mapPoint(u0, 0.0, state, m, baseW, baseH, energy, t);
+        const pTop1 = this.mapPoint(u1, 0.0, state, m, baseW, baseH, energy, t);
+        const pBot0 = this.mapPoint(u0, 1.0, state, m, baseW, baseH, energy, t);
+        const pBot1 = this.mapPoint(u1, 1.0, state, m, baseW, baseH, energy, t);
+
+        const sx = Math.max(0, i * sliceSrcW - (i > 0 ? srcBleed : 0));
+        const sxEnd = Math.min(sw, (i + 1) * sliceSrcW + (i < N - 1 ? srcBleed : 0));
+        const sW = sxEnd - sx;
+
+        // Affine matrix mapping slice rectangle -> warped quad slice (smooth continuous slope!)
+        const dxX = (pTop1.x - pTop0.x + pBot1.x - pBot0.x) * 0.5;
+        const dxY = (pTop1.y - pTop0.y + pBot1.y - pBot0.y) * 0.5;
+        const dyX = (pBot0.x - pTop0.x + pBot1.x - pTop1.x) * 0.5;
+        const dyY = (pBot0.y - pTop0.y + pBot1.y - pTop1.y) * 0.5;
+
+        const bleedRatio = (sW / sliceSrcW);
+        const startRatio = (i > 0 ? srcBleed : 0) / sliceSrcW;
+        const ox = pTop0.x - dxX * startRatio;
+        const oy = pTop0.y - dxY * startRatio;
+
+        ctx.setTransform(
+          (FILM_MODE ? 1 : DPR) * (dxX * bleedRatio),
+          (FILM_MODE ? 1 : DPR) * (dxY * bleedRatio),
+          (FILM_MODE ? 1 : DPR) * dyX,
+          (FILM_MODE ? 1 : DPR) * dyY,
+          (FILM_MODE ? 1 : DPR) * ox,
+          (FILM_MODE ? 1 : DPR) * oy
+        );
+        ctx.drawImage(whaleImg, sx, 0, sW, sh, 0, 0, 1, 1);
+
+        // Optional subtle pectoral fin breathing overlay shimmer isn't needed on every strip; handled below!
+        void uMid;
+      }
+      ctx.restore();
+      // Reset transform cleanly after strip pass
+      ctx.setTransform(FILM_MODE ? 1 : DPR, 0, 0, FILM_MODE ? 1 : DPR, 0, 0);
+
+      // 3. Silky AI bioluminescent neural pulse wave masked strictly inside whale.webp!
+      if (this.shimReady) {
+        const sc = this.shimCanvas;
+        const sx = this.shimCtx;
+        const cw = sc.width, ch = sc.height;
+        sx.clearRect(0, 0, cw, ch);
+
+        const ambientU = (t * 0.24) % 1.5 - 0.25;
+        const resU = this.resonanceWave;
+
+        // Paint traveling soft light bands (tasteful & silky — never washes out belly texture!)
+        sx.globalCompositeOperation = "source-over";
+        const g1 = sx.createLinearGradient((ambientU - 0.16) * cw, 0, (ambientU + 0.16) * cw, 0);
+        g1.addColorStop(0, "rgba(0,0,0,0)");
+        g1.addColorStop(0.5, `rgba(95,248,255,${(0.20 + this.resonance * 0.12).toFixed(3)})`);
+        g1.addColorStop(1, "rgba(0,0,0,0)");
+        sx.fillStyle = g1;
+        sx.fillRect(0, 0, cw, ch);
+
+        if (resU >= -0.15 && resU <= 1.25) {
+          const g2 = sx.createLinearGradient((resU - 0.18) * cw, 0, (resU + 0.18) * cw, 0);
+          g2.addColorStop(0, "rgba(0,0,0,0)");
+          g2.addColorStop(0.45, `rgba(255,220,145,${(0.28 * clamp(this.resonance + 0.35, 0, 1)).toFixed(3)})`);
+          g2.addColorStop(0.6, `rgba(110,255,255,${(0.32 * clamp(this.resonance + 0.35, 0, 1)).toFixed(3)})`);
+          g2.addColorStop(1, "rgba(0,0,0,0)");
+          sx.fillStyle = g2;
+          sx.fillRect(0, 0, cw, ch);
         }
-        if (neuralBoost > 0.08) {
-          r = lerp(r, 145, neuralBoost * 0.5);
-          g = lerp(g, 255, neuralBoost * 0.65);
-          bl = lerp(bl, 255, neuralBoost * 0.5);
-          alpha += neuralBoost * 0.22;
+
+        // Clip cleanly to the exact silhouette of the gorgeous extracted whale!
+        sx.globalCompositeOperation = "destination-in";
+        sx.drawImage(whaleImg, 0, 0, cw, ch);
+
+        // Warp-composite the shimmer seamlessly over the whale (ZERO additive overlap seams!)
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        const sn = 28;
+        const sSlice = cw / sn;
+        for (let i = 0; i < sn; i++) {
+          const u0 = i / sn, u1 = (i + 1) / sn;
+          const pTop0 = this.mapPoint(u0, 0, state, m, baseW, baseH, energy, t);
+          const pTop1 = this.mapPoint(u1, 0, state, m, baseW, baseH, energy, t);
+          const pBot0 = this.mapPoint(u0, 1, state, m, baseW, baseH, energy, t);
+          const pBot1 = this.mapPoint(u1, 1, state, m, baseW, baseH, energy, t);
+          const dxX = (pTop1.x - pTop0.x + pBot1.x - pBot0.x) * 0.5;
+          const dxY = (pTop1.y - pTop0.y + pBot1.y - pBot0.y) * 0.5;
+          const dyX = (pBot0.x - pTop0.x + pBot1.x - pTop1.x) * 0.5;
+          const dyY = (pBot0.y - pTop0.y + pBot1.y - pTop1.y) * 0.5;
+          ctx.setTransform(
+            (FILM_MODE ? 1 : DPR) * dxX,
+            (FILM_MODE ? 1 : DPR) * dxY,
+            (FILM_MODE ? 1 : DPR) * dyX,
+            (FILM_MODE ? 1 : DPR) * dyY,
+            (FILM_MODE ? 1 : DPR) * pTop0.x,
+            (FILM_MODE ? 1 : DPR) * pTop0.y
+          );
+          ctx.drawImage(sc, i * sSlice, 0, sSlice, ch, 0, 0, 1, 1);
         }
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.lineTo(c.x, c.y);
-        ctx.lineTo(d.x, d.y);
-        ctx.closePath();
-        ctx.fillStyle = `rgba(${r | 0},${g | 0},${bl | 0},${clamp(alpha, 0, 0.82).toFixed(3)})`;
-        ctx.fill();
+        ctx.restore();
+        ctx.setTransform(FILM_MODE ? 1 : DPR, 0, 0, FILM_MODE ? 1 : DPR, 0, 0);
       }
 
-      // Holographic AI wireframe ribs & throat pleats (silky, organic, lighter glow)
+      // 4. Delicate floating AI neural constellation filaments & twinkling stardust motes
+      ctx.save();
       ctx.globalCompositeOperation = "lighter";
-      ctx.lineWidth = Math.max(0.55, m.drawW * 0.0011);
-      // Longitudinal neon meridians + warm golden throat pleats
-      for (let j = 0; j < this.rings; j++) {
-        const theta = (j / this.rings) * Math.PI * 2;
-        const sinT = Math.sin(theta);
-        const isDorsal = sinT < -0.58;
-        const isBelly = sinT > 0.22;
-        ctx.beginPath();
-        const maxSeg = isBelly ? Math.floor(this.segs * 0.62) : this.segs;
-        for (let i = 0; i <= maxSeg; i++) {
-          const p = grid[i][j];
-          if (i === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        }
-        if (isDorsal) {
-          ctx.strokeStyle = `rgba(75,248,255,${(0.26 + this.resonance * 0.28).toFixed(3)})`;
-          ctx.lineWidth = Math.max(0.8, m.drawW * 0.0015);
-        } else if (isBelly) {
-          ctx.strokeStyle = `rgba(255,196,120,${(0.42 + this.resonance * 0.22).toFixed(3)})`;
-          ctx.lineWidth = Math.max(0.7, m.drawW * 0.0013);
-        } else {
-          ctx.strokeStyle = `rgba(218,95,255,${(0.09 + this.resonance * 0.14).toFixed(3)})`;
-          ctx.lineWidth = Math.max(0.45, m.drawW * 0.0008);
-        }
-        ctx.stroke();
-      }
 
-      // Soft pulsing AI neural scan rings across body (much subtler than CAD grid!)
-      for (let i = 4; i < this.segs; i += 4) {
-        const u = i / this.segs;
-        const ambientPulse = Math.exp(-Math.pow((u - pulseCenter) / 0.11, 2));
-        const resPulse = this.resonanceWave >= 0
-          ? Math.exp(-Math.pow((u - this.resonanceWave) / 0.10, 2))
-          : 0;
-        const boost = Math.max(ambientPulse * 0.72, resPulse * 1.25);
-        if (boost < 0.12) continue;
-        ctx.beginPath();
-        for (let j = 0; j <= this.rings; j++) {
-          const p = grid[i][j];
-          if (j === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        }
-        const a = boost * 0.48;
-        ctx.strokeStyle = `rgba(115,252,255,${clamp(a, 0, 0.72).toFixed(3)})`;
-        ctx.lineWidth = Math.max(0.6, m.drawW * (0.0009 + boost * 0.0016));
-        ctx.stroke();
-      }
-
-      // Draw forked crescent tail fluke (wide sweeping ethereal wings!)
-      const tailBase = this.spineOffset(1.0, t, energy);
-      const tailVel = Math.cos(t * 2.05 - 4.0);
-      const drawFlukeSide = (side) => {
-        const pts = [];
-        for (let k = 0; k <= 10; k++) {
-          const f = k / 10;
-          const x = 0.5 * bodyLen + Math.sin(f * 1.35) * 0.15 + f * 0.06;
-          const y = tailBase.dy - Math.pow(f, 1.3) * 0.085 + tailVel * f * 0.038;
-          const z = tailBase.dz + side * (0.012 + Math.pow(f, 0.76) * 0.255);
-          pts.push(this.project(x, y, z, state, m));
-        }
-        const backPts = [];
-        for (let k = 10; k >= 0; k--) {
-          const f = k / 10;
-          const w = Math.sin(Math.pow(f, 0.62) * Math.PI) * 0.098;
-          const x = 0.5 * bodyLen + Math.sin(f * 1.35) * 0.15 + f * 0.06 + w * 0.85;
-          const y = tailBase.dy - Math.pow(f, 1.3) * 0.085 + w * 0.35 + tailVel * f * 0.038;
-          const z = tailBase.dz + side * (0.012 + Math.pow(f, 0.76) * 0.23);
-          backPts.push(this.project(x, y, z, state, m));
-        }
-        ctx.beginPath();
-        pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-        backPts.forEach((p) => ctx.lineTo(p.x, p.y));
-        ctx.closePath();
-        const g = ctx.createLinearGradient(pts[0].x, pts[0].y, pts[10].x, pts[10].y);
-        g.addColorStop(0, "rgba(185,82,255,0.44)");
-        g.addColorStop(0.55, "rgba(255,130,225,0.46)");
-        g.addColorStop(1, "rgba(75,248,255,0.68)");
-        ctx.fillStyle = g;
-        ctx.fill();
-        ctx.strokeStyle = `rgba(110,252,255,${(0.7 + this.resonance * 0.22).toFixed(3)})`;
-        ctx.lineWidth = Math.max(1.1, m.drawW * 0.0022);
-        ctx.stroke();
-
-        // Glowing wing ribs inside fluke
-        for (let rIdx = 2; rIdx <= 8; rIdx += 2) {
-          ctx.beginPath();
-          ctx.moveTo(pts[0].x, pts[0].y);
-          ctx.lineTo(pts[rIdx].x, pts[rIdx].y);
-          ctx.strokeStyle = "rgba(255,205,135,0.28)";
-          ctx.lineWidth = Math.max(0.6, m.drawW * 0.0011);
-          ctx.stroke();
-        }
-        return pts[10];
-      };
-      const flukeL = drawFlukeSide(1);
-      const flukeR = drawFlukeSide(-1);
-
-      // Draw dorsal ridge fin
-      const dMid = this.spineOffset(0.60, t, energy);
-      const df0 = this.project(0.06, dMid.dy - 0.08, dMid.dz, state, m);
-      const df1 = this.project(0.125, dMid.dy - 0.12, dMid.dz, state, m);
-      const df2 = this.project(0.18, dMid.dy - 0.072, dMid.dz, state, m);
-      ctx.beginPath();
-      ctx.moveTo(df0.x, df0.y);
-      ctx.quadraticCurveTo(df1.x, df1.y, df2.x, df2.y);
-      ctx.closePath();
-      ctx.fillStyle = "rgba(75,246,255,0.4)";
-      ctx.fill();
-      ctx.strokeStyle = "rgba(150,255,255,0.72)";
-      ctx.stroke();
-
-      // Long wing-like broad sweeping pectoral fins (classic humpback elegance!)
-      const drawPecFin = (side) => {
-        const rootOff = this.spineOffset(0.30, t, energy);
-        const flap = Math.sin(t * 1.45 + (side > 0 ? 0 : 0.25)) * 0.14;
-        const lead = [];
-        const trail = [];
-        for (let k = 0; k <= 10; k++) {
-          const f = k / 10;
-          const x = -0.18 + f * 0.34;
-          const y = rootOff.dy + 0.06 + f * (0.195 + flap * 0.3) + Math.sin(f * Math.PI) * 0.025;
-          const z = rootOff.dz + side * (0.105 + f * 0.285);
-          lead.push(this.project(x, y, z, state, m));
-          // Broad graceful fin blade (widest in middle, tapered tip)
-          const w = Math.sin(Math.pow(f, 0.58) * Math.PI) * 0.095;
-          trail.push(this.project(x + w * 0.92, y - w * 0.16, z - side * w * 0.42, state, m));
-        }
-        ctx.beginPath();
-        lead.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-        for (let k = trail.length - 1; k >= 0; k--) ctx.lineTo(trail[k].x, trail[k].y);
-        ctx.closePath();
-        const g = ctx.createLinearGradient(lead[0].x, lead[0].y, lead[10].x, lead[10].y);
-        g.addColorStop(0, "rgba(75,200,255,0.44)");
-        g.addColorStop(0.5, "rgba(135,145,255,0.38)");
-        g.addColorStop(1, "rgba(95,255,255,0.68)");
-        ctx.fillStyle = g;
-        ctx.fill();
-        ctx.strokeStyle = `rgba(120,252,255,${(0.75 + this.resonance * 0.22).toFixed(3)})`;
-        ctx.lineWidth = Math.max(1.1, m.drawW * 0.0022);
-        ctx.stroke();
-
-        // Subtle scalloped AI circuit ribs along fin blade
-        for (let idx = 2; idx <= 8; idx += 2) {
-          ctx.beginPath();
-          ctx.moveTo(lead[idx].x, lead[idx].y);
-          ctx.lineTo(trail[idx].x, trail[idx].y);
-          ctx.strokeStyle = "rgba(255,210,150,0.28)";
-          ctx.lineWidth = Math.max(0.6, m.drawW * 0.0012);
-          ctx.stroke();
-        }
-        return lead[10];
-      };
-      const pecL = drawPecFin(1);
-      const pecR = drawPecFin(-1);
-
-      // Glowing whale eye node (gives lifelike soul!)
-      const eyeOff = this.spineOffset(0.18, t, energy);
-      const eyeP = this.project(-0.30, eyeOff.dy + 0.006, eyeOff.dz + 0.132, state, m);
-      drawGlow(SPRITES.cyan, eyeP.x, eyeP.y, m.drawW * 0.018, 0.85);
-      drawGlow(SPRITES.white, eyeP.x, eyeP.y, m.drawW * 0.007, 1.0);
-
-      // Internal drifting bioluminescent stardust points
-      for (const st of this.innerStars) {
-        const { rx, ry, yOff } = this.profile(st.u);
-        const { dy, dz } = this.spineOffset(st.u, t, energy);
-        const x = (st.u - 0.5) * bodyLen;
-        const y = yOff + dy + Math.sin(st.theta + t * 0.2) * ry * st.rr;
-        const z = dz + Math.cos(st.theta + t * 0.2) * rx * st.rr;
-        const p = this.project(x, y, z, state, m);
-        const tw = 0.55 + 0.45 * Math.sin(t * 2.8 + st.phase);
-        const resBoost = this.resonanceWave >= 0
-          ? Math.exp(-Math.pow((st.u - this.resonanceWave) / 0.12, 2)) * 0.8 : 0;
-        drawGlow(SPRITES[st.col], p.x, p.y, st.size * m.drawW * 0.005 * p.s * (1 + resBoost), (0.36 + tw * 0.46) * (0.85 + resBoost));
-      }
-
-      // Connected AI synapse micro-nodes on shell
-      const synPts = this.synapses.map(sn => {
-        const p = grid[sn.si][sn.ri];
-        const blink = 0.45 + 0.55 * Math.sin(t * 3.1 + sn.phase);
-        return { x: p.x, y: p.y, z: p.z, blink, u: sn.si / this.segs };
+      const nodePts = this.aiNodes.map(n => {
+        const p = this.mapPoint(n.u, n.v, state, m, baseW, baseH, energy, t);
+        const tw = 0.45 + 0.55 * Math.sin(t * 2.4 + n.phase);
+        return { x: p.x + Math.sin(t * 0.9 + n.phase) * 5, y: p.y + Math.cos(t * 0.7 + n.phase) * 4, tw, col: n.col };
       });
-      ctx.lineWidth = Math.max(0.6, m.drawW * 0.0011);
-      for (let i = 0; i < synPts.length; i++) {
-        const a = synPts[i];
-        drawGlow(SPRITES.gold, a.x, a.y, m.drawW * 0.0085, 0.35 + a.blink * 0.45);
-        for (let j = i + 1; j < synPts.length; j++) {
-          const b = synPts[j];
+      ctx.lineWidth = Math.max(0.6, baseW * 0.0009);
+      const linkMax = baseW * 0.135;
+      for (let i = 0; i < nodePts.length; i++) {
+        const a = nodePts[i];
+        drawGlow(SPRITES[a.col], a.x, a.y, baseW * 0.009 * (0.75 + a.tw * 0.45), (0.32 + a.tw * 0.36) * (0.7 + this.resonance * 0.6));
+        for (let j = i + 1; j < nodePts.length; j++) {
+          const b = nodePts[j];
           const dx = a.x - b.x, dy = a.y - b.y;
-          const dist2 = dx * dx + dy * dy;
-          const maxD = m.drawW * 0.075;
-          if (dist2 < maxD * maxD) {
-            const al = (1 - Math.sqrt(dist2) / maxD) * (0.14 + this.resonance * 0.36);
-            ctx.strokeStyle = `rgba(95,250,255,${al.toFixed(3)})`;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < linkMax * linkMax) {
+            const al = (1 - Math.sqrt(d2) / linkMax) * (0.14 + this.resonance * 0.24);
+            ctx.globalAlpha = al;
+            ctx.strokeStyle = a.col === "gold" ? "#ffbe6b" : "#5cf6ff";
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -1346,39 +1180,34 @@
         }
       }
 
-      // Trailing golden + cyan stardust ribbons from fin & fluke tips
-      const tipAnchors = [
-        { p: pecL, col: "cyan", i: 0 },
-        { p: pecR, col: "gold", i: 1 },
-        { p: flukeL, col: "gold", i: 2 },
-        { p: flukeR, col: "cyan", i: 3 },
+      // Sparkling living bioluminescent motes gliding softly over the painted whale
+      for (const mt of this.auraMotes) {
+        const p = this.mapPoint(mt.u, mt.v, state, m, baseW, baseH, energy, t);
+        const tw = Math.pow(0.5 + 0.5 * Math.sin(t * mt.speed * 1.9 + mt.phase), 2);
+        if (tw > 0.28) {
+          drawGlow(SPRITES[mt.col], p.x, p.y, mt.size * baseW * 0.0055, tw * (0.58 + this.resonance * 0.35));
+        }
+      }
+
+      // Flowing stardust ribbons drifting from REAL fluke & pectoral fin tips!
+      const flukeUp = this.mapPoint(0.985, 0.20, state, m, baseW, baseH, energy, t);
+      const flukeLo = this.mapPoint(0.875, 0.46, state, m, baseW, baseH, energy, t);
+      const pecTip  = this.mapPoint(0.635, 0.94, state, m, baseW, baseH, energy, t);
+      const anchors = [
+        { p: flukeUp, col: "cyan", i: 0 },
+        { p: flukeLo, col: "gold", i: 1 },
+        { p: pecTip,  col: "cyan", i: 2 },
       ];
-      for (const ta of tipAnchors) {
+      for (const ta of anchors) {
         const arr = this.trails[ta.i];
         arr.unshift({ x: ta.p.x, y: ta.p.y });
-        if (arr.length > 26) arr.pop();
-        if (arr.length > 2) {
-          ctx.beginPath();
-          for (let k = 0; k < arr.length; k++) {
-            const pt = arr[k];
-            const driftX = k * m.drawW * 0.0038;
-            const driftY = Math.sin(t * 2.2 + k * 0.38 + ta.i) * m.drawW * 0.0045 - k * m.drawH * 0.0005;
-            if (k === 0) ctx.moveTo(pt.x, pt.y);
-            else ctx.lineTo(pt.x + driftX, pt.y + driftY);
-          }
-          ctx.strokeStyle = ta.col === "gold"
-            ? "rgba(255,205,120,0.42)"
-            : "rgba(75,248,255,0.42)";
-          ctx.lineWidth = Math.max(1.2, m.drawW * 0.0024);
-          ctx.stroke();
-          // Sparkling dots along ribbon
-          for (let k = 0; k < arr.length; k += 3) {
-            const pt = arr[k];
-            const fade = 1 - k / arr.length;
-            const driftX = k * m.drawW * 0.0038;
-            const driftY = Math.sin(t * 2.2 + k * 0.38 + ta.i) * m.drawW * 0.0045 - k * m.drawH * 0.0005;
-            drawGlow(SPRITES[ta.col], pt.x + driftX, pt.y + driftY, m.drawW * 0.011 * fade, fade * 0.65);
-          }
+        if (arr.length > 22) arr.pop();
+        for (let k = 1; k < arr.length; k += 2) {
+          const pt = arr[k];
+          const fade = 1 - k / arr.length;
+          const dx = k * baseW * 0.0036;
+          const dy = Math.sin(t * 2.1 + k * 0.35 + ta.i) * baseW * 0.004 - k * baseH * 0.0012;
+          drawGlow(SPRITES[ta.col], pt.x + dx, pt.y + dy, baseW * 0.011 * fade, fade * 0.52);
         }
       }
 
@@ -2374,7 +2203,7 @@
       renderFrame();
       return simT;
     };
-    window.__ready = bgLoaded;
+    window.__ready = bgLoaded && whaleLoaded;
   } else {
     // Interactive 60FPS loop with clamped dt <= 0.05s
     let lastTs = performance.now();
