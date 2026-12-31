@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#04020d" />
+  <title>2026 → 2027 赛博朋克跨年专属礼盒</title>
+  <style>
+    :root {
+      --bg-a: #04020d;
+      --bg-b: #0e0626;
+      --cyan: #00f5ff;
+      --pink: #ff4fd8;
+      --green: #39ff14;
+      --gold: #ffd700;
+      --font-ui: "Orbitron", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "Consolas", "SFMono-Regular", "Menlo", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(ellipse at top, #18093b 0%, var(--bg-b) 42%, var(--bg-a) 100%);
+      color: #f4f7ff;
+      font-family: var(--font-ui);
+    }
+
+    body {
+      padding: calc(max(24px, env(safe-area-inset-top))) 16px calc(max(32px, env(safe-area-inset-bottom)));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 背景霓虹网格装饰 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 245, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 79, 216, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 20%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 20%, transparent 82%);
+      z-index: 0;
+    }
+
+    .wrap {
+      width: min(100%, 1020px);
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--cyan);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 245, 255, 0.36);
+      background: rgba(0, 245, 255, 0.08);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 6vw, 44px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 28px rgba(0, 245, 255, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      font-size: clamp(13px, 3vw, 15px);
+      color: rgba(235, 242, 255, 0.78);
+      line-height: 1.6;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(12, 9, 32, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card.friend {
+      border-color: rgba(0, 245, 255, 0.38);
+      box-shadow: 0 8px 30px rgba(0, 245, 255, 0.12);
+    }
+    .card.sister {
+      border-color: rgba(255, 79, 216, 0.42);
+      box-shadow: 0 8px 30px rgba(255, 79, 216, 0.14);
+    }
+    .card.brother {
+      border-color: rgba(57, 255, 20, 0.38);
+      box-shadow: 0 8px 30px rgba(57, 255, 20, 0.12);
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      opacity: 0.9;
+    }
+    .friend .card-tag { color: var(--cyan); }
+    .sister .card-tag { color: var(--pink); }
+    .brother .card-tag { color: var(--green); }
+
+    .card h2 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(235, 242, 255, 0.78);
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .input-wrap label {
+      font-size: 11px;
+      color: rgba(220, 232, 255, 0.68);
+      font-family: var(--font-mono);
+    }
+    .input-wrap input {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.36);
+      color: #fff;
+      padding: 0 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .friend .input-wrap input:focus { border-color: var(--cyan); box-shadow: 0 0 10px rgba(0, 245, 255, 0.35); }
+    .sister .input-wrap input:focus { border-color: var(--pink); box-shadow: 0 0 10px rgba(255, 79, 216, 0.35); }
+    .brother .input-wrap input:focus { border-color: var(--green); box-shadow: 0 0 10px rgba(57, 255, 20, 0.35); }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      appearance: none;
+      height: 40px;
+      border-radius: 10px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    .friend .btn.primary {
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.32), rgba(255, 0, 127, 0.28));
+      border-color: var(--cyan);
+    }
+    .sister .btn.primary {
+      background: linear-gradient(135deg, rgba(255, 79, 216, 0.34), rgba(0, 240, 255, 0.26));
+      border-color: var(--pink);
+    }
+    .brother .btn.primary {
+      background: linear-gradient(135deg, rgba(57, 255, 20, 0.28), rgba(0, 245, 255, 0.28));
+      border-color: var(--green);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(max(20px, env(safe-area-inset-bottom)));
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(8, 12, 30, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      z-index: 20;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 12px;
+      color: rgba(210, 224, 255, 0.58);
+      line-height: 1.7;
+      font-family: var(--font-mono);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="kicker">SYS.CYBER // 2026 → 2027</div>
+      <h1>赛博朋克跨年专属礼盒</h1>
+      <p class="desc">零外部依赖、手机竖屏/横屏深度适配。填入可选昵称即可自动生成专属链接，点击预览或复制链接发给亲友，点开即可直接看烟花与科技倒计时。</p>
+    </header>
+
+    <section class="grid">
+      <article class="card friend">
+        <div class="card-tag">LINK // EDITION 01</div>
+        <h2>致朋友 · 霓虹超频版</h2>
+        <p>电青 × 品红 × 鎏金赛博配色，包含「2026→5..1→2027」跨年倒计时爆发、致最铁的朋友、一起开挂与六大科技烟花高能齐放。</p>
+        <div class="tags">
+          <span class="chip">3D 双全息环</span>
+          <span class="chip">子母连环爆</span>
+          <span class="chip">触控放烟花</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-friend">可选昵称 (?to=昵称，留空用默认)</label>
+          <input id="name-friend" type="text" maxlength="10" placeholder="例如：阿明 / 老铁" />
+        </div>
+        <div class="actions">
+          <a id="open-friend" class="btn primary" href="friend.html">立即预览</a>
+          <button class="btn" type="button" data-copy="friend">复制链接</button>
+        </div>
+      </article>
+
+      <article class="card sister">
+        <div class="card-tag">STARLIGHT // EDITION 02</div>
+        <h2>致妹妹 · 星梦霓虹版</h2>
+        <p>樱花粉 × 极光蓝 × 香槟金梦幻星河，专属 3D 赛博霓虹爱心星轨烟花，循环点亮「给最爱的妹妹」「永远闪耀」。</p>
+        <div class="tags">
+          <span class="chip">专属霓虹爱心弹</span>
+          <span class="chip">星光香槟金</span>
+          <span class="chip">手机 60FPS</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-sister">可选昵称 (?to=昵称，留空用默认)</label>
+          <input id="name-sister" type="text" maxlength="10" placeholder="例如：小仙女 / 妹妹名" />
+        </div>
+        <div class="actions">
+          <a id="open-sister" class="btn primary" href="sister.html">立即预览</a>
+          <button class="btn" type="button" data-copy="sister">复制链接</button>
+        </div>
+      </article>
+
+      <article class="card brother">
+        <div class="card-tag">HYPERDRIVE // EDITION 03</div>
+        <h2>致弟弟 · 机甲超燃版</h2>
+        <p>量子电青 × 赛博酸绿 × 聚变烈焰金，专属机甲八芒星超频爆与高权重像素矩阵烟花，点燃「给最酷的弟弟」「前程似锦」。</p>
+        <div class="tags">
+          <span class="chip">专属八芒星爆</span>
+          <span class="chip">像素矩阵弹</span>
+          <span class="chip">赛博合成音效</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-brother">可选昵称 (?to=昵称，留空用默认)</label>
+          <input id="name-brother" type="text" maxlength="10" placeholder="例如：浩浩 / 弟弟名" />
+        </div>
+        <div class="actions">
+          <a id="open-brother" class="btn primary" href="brother.html">立即预览</a>
+          <button class="btn" type="button" data-copy="brother">复制链接</button>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      轻触屏幕任意处发射烟花 · 底部可切换「实景倒计时」与「赛博音效」<br />
+      每个子页面均为完全独立单文件，可直接单独发送或部署为手机可访问网页链接
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const items = [
+        { key: "friend", file: "friend.html" },
+        { key: "sister", file: "sister.html" },
+        { key: "brother", file: "brother.html" },
+      ];
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function buildRelativeUrl(file, rawName) {
+        const name = (rawName || "").trim();
+        if (!name) return file;
+        return `${file}?to=${encodeURIComponent(name)}`;
+      }
+
+      function buildFullUrl(rel) {
+        try {
+          return new URL(rel, window.location.href).href;
+        } catch (_err) {
+          return rel;
+        }
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      items.forEach(({ key, file }) => {
+        const input = document.getElementById(`name-${key}`);
+        const openLink = document.getElementById(`open-${key}`);
+        const sync = () => {
+          openLink.href = buildRelativeUrl(file, input.value);
+        };
+        input.addEventListener("input", sync);
+        sync();
+      });
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-copy");
+          const item = items.find((x) => x.key === key);
+          if (!item) return;
+          const input = document.getElementById(`name-${key}`);
+          const full = buildFullUrl(buildRelativeUrl(item.file, input.value));
+          copyText(full).then((ok) => {
+            showToast(ok ? "链接已复制，可直接发给 TA！" : `请手动复制：${full}`);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
