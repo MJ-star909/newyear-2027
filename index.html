@@ -183,6 +183,10 @@
       border-color: rgba(255, 94, 168, 0.48);
       box-shadow: 0 8px 30px rgba(56, 232, 255, 0.16);
     }
+    .card.moments {
+      border-color: rgba(255, 215, 0, 0.56);
+      box-shadow: 0 8px 34px rgba(255, 0, 127, 0.20), 0 0 18px rgba(0, 245, 255, 0.16);
+    }
 
     .card-tag {
       font-family: var(--font-mono);
@@ -201,6 +205,7 @@
     .dad .card-tag { color: var(--royal); }
     .mengqun .card-tag { color: var(--aurora); }
     .huangyiqing .card-tag { color: var(--peach); }
+    .moments .card-tag { color: var(--gold); }
 
     .card h2 {
       font-size: 21px;
@@ -262,6 +267,7 @@
     .dad .input-wrap input:focus { border-color: var(--royal); box-shadow: 0 0 10px rgba(255, 195, 0, 0.35); }
     .mengqun .input-wrap input:focus { border-color: var(--aurora); box-shadow: 0 0 10px rgba(0, 255, 163, 0.35); }
     .huangyiqing .input-wrap input:focus { border-color: var(--peach); box-shadow: 0 0 10px rgba(255, 94, 168, 0.35); }
+    .moments .input-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 215, 0, 0.40); }
 
     .actions {
       display: grid;
@@ -332,6 +338,10 @@
     .huangyiqing .btn.primary {
       background: linear-gradient(135deg, rgba(255, 94, 168, 0.34), rgba(56, 232, 255, 0.28));
       border-color: var(--peach);
+    }
+    .moments .btn.primary {
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.32), rgba(255, 0, 127, 0.34), rgba(255, 215, 0, 0.28));
+      border-color: var(--gold);
     }
 
     .toast {
@@ -585,6 +595,25 @@
           <button class="btn" type="button" data-copy="huangyiqing">复制链接</button>
         </div>
       </article>
+
+      <article class="card moments">
+        <div class="card-tag">2027.LIVE // WECHAT MOMENTS</div>
+        <h2>朋友圈专属 · 赛博跨年狂欢版</h2>
+        <p>电青 × 品红 × 鎏金高燃配色，全 8 种豪华烟花齐开 + F 大调 122 BPM 喜庆跨年背景音乐与升级音效，循环点亮「新年快乐」「万事胜意」「好运全开」。</p>
+        <div class="tags">
+          <span class="chip">含背景音乐+音效</span>
+          <span class="chip">全 8 种豪华烟花</span>
+          <span class="chip">微信分享优化</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-moments">可选定制称呼 (?to=昵称，留空为朋友圈的每一位)</label>
+          <input id="name-moments" type="text" maxlength="10" placeholder="留空默认：朋友圈的每一位" />
+        </div>
+        <div class="actions">
+          <a id="open-moments" class="btn primary" href="moments.html">立即预览</a>
+          <button class="btn" type="button" data-copy="moments">复制链接</button>
+        </div>
+      </article>
     </section>
 
     <footer>
@@ -611,6 +640,7 @@
         { key: "dad", file: "dad.html" },
         { key: "mengqun", file: "mengqun.html" },
         { key: "huangyiqing", file: "huangyiqing.html" },
+        { key: "moments", file: "moments.html" },
       ];
 
       const toastEl = document.getElementById("toast");
