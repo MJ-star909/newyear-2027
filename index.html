@@ -16,6 +16,10 @@
       --violet: #a855f7;
       --rose: #ff3cac;
       --mint: #00f5d4;
+      --orange: #ff6b00;
+      --amber: #ff9e00;
+      --warmgold: #ffd166;
+      --royal: #ffc300;
       --font-ui: "Orbitron", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-mono: "Consolas", "SFMono-Regular", "Menlo", monospace;
     }
@@ -152,6 +156,22 @@
       border-color: rgba(255, 60, 172, 0.44);
       box-shadow: 0 8px 30px rgba(0, 245, 212, 0.14);
     }
+    .card.wuweicheng {
+      border-color: rgba(0, 229, 255, 0.42);
+      box-shadow: 0 8px 30px rgba(255, 107, 0, 0.14);
+    }
+    .card.zhuangyingzhuo {
+      border-color: rgba(255, 158, 0, 0.44);
+      box-shadow: 0 8px 30px rgba(255, 46, 147, 0.14);
+    }
+    .card.mom {
+      border-color: rgba(255, 209, 102, 0.48);
+      box-shadow: 0 8px 30px rgba(255, 92, 168, 0.16);
+    }
+    .card.dad {
+      border-color: rgba(255, 195, 0, 0.46);
+      box-shadow: 0 8px 30px rgba(0, 229, 255, 0.14);
+    }
 
     .card-tag {
       font-family: var(--font-mono);
@@ -164,6 +184,10 @@
     .brother .card-tag { color: var(--green); }
     .fuyuanyu .card-tag { color: var(--gold); }
     .hejiamin .card-tag { color: var(--rose); }
+    .wuweicheng .card-tag { color: var(--cyan); }
+    .zhuangyingzhuo .card-tag { color: var(--amber); }
+    .mom .card-tag { color: var(--warmgold); }
+    .dad .card-tag { color: var(--royal); }
 
     .card h2 {
       font-size: 21px;
@@ -219,6 +243,10 @@
     .brother .input-wrap input:focus { border-color: var(--green); box-shadow: 0 0 10px rgba(57, 255, 20, 0.35); }
     .fuyuanyu .input-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 215, 0, 0.35); }
     .hejiamin .input-wrap input:focus { border-color: var(--mint); box-shadow: 0 0 10px rgba(0, 245, 212, 0.35); }
+    .wuweicheng .input-wrap input:focus { border-color: var(--orange); box-shadow: 0 0 10px rgba(255, 107, 0, 0.35); }
+    .zhuangyingzhuo .input-wrap input:focus { border-color: var(--amber); box-shadow: 0 0 10px rgba(255, 158, 0, 0.35); }
+    .mom .input-wrap input:focus { border-color: var(--warmgold); box-shadow: 0 0 10px rgba(255, 209, 102, 0.35); }
+    .dad .input-wrap input:focus { border-color: var(--royal); box-shadow: 0 0 10px rgba(255, 195, 0, 0.35); }
 
     .actions {
       display: grid;
@@ -265,6 +293,22 @@
     .hejiamin .btn.primary {
       background: linear-gradient(135deg, rgba(255, 60, 172, 0.34), rgba(0, 245, 212, 0.28));
       border-color: var(--rose);
+    }
+    .wuweicheng .btn.primary {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.30), rgba(255, 107, 0, 0.30));
+      border-color: var(--orange);
+    }
+    .zhuangyingzhuo .btn.primary {
+      background: linear-gradient(135deg, rgba(255, 158, 0, 0.34), rgba(255, 46, 147, 0.28));
+      border-color: var(--amber);
+    }
+    .mom .btn.primary {
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.34), rgba(255, 92, 168, 0.30));
+      border-color: var(--warmgold);
+    }
+    .dad .btn.primary {
+      background: linear-gradient(135deg, rgba(255, 195, 0, 0.32), rgba(0, 229, 255, 0.28));
+      border-color: var(--royal);
     }
 
     .toast {
@@ -404,6 +448,82 @@
           <button class="btn" type="button" data-copy="hejiamin">复制链接</button>
         </div>
       </article>
+
+      <article class="card wuweicheng">
+        <div class="card-tag">QUANTUM.LINK // EXCLUSIVE 03</div>
+        <h2>致 吴维成 · 量子霓虹版</h2>
+        <p>量子电青 × 炽烈电橙 × 鎏金配色，高燃星芒爆与 3D 双全息环，循环点亮「致 吴维成」「顺风顺水」。</p>
+        <div class="tags">
+          <span class="chip">量子电青电橙</span>
+          <span class="chip">3D 双全息环</span>
+          <span class="chip">定制祝福语</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-wuweicheng">可选覆盖昵称 (?to=昵称，留空为吴维成)</label>
+          <input id="name-wuweicheng" type="text" maxlength="10" placeholder="留空默认：吴维成" />
+        </div>
+        <div class="actions">
+          <a id="open-wuweicheng" class="btn primary" href="wuweicheng.html">立即预览</a>
+          <button class="btn" type="button" data-copy="wuweicheng">复制链接</button>
+        </div>
+      </article>
+
+      <article class="card zhuangyingzhuo">
+        <div class="card-tag">FLARE.LINK // EXCLUSIVE 04</div>
+        <h2>致 庄应灼 · 炽焰星穹版</h2>
+        <p>炽焰金橙 × 霓虹玫红 × 鎏金星穹，高权重星芒超频爆与子母连环爆，循环点亮「致 庄应灼」「灼灼生辉」。</p>
+        <div class="tags">
+          <span class="chip">专属星芒超频爆</span>
+          <span class="chip">炽焰星穹配色</span>
+          <span class="chip">定制祝福语</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-zhuangyingzhuo">可选覆盖昵称 (?to=昵称，留空为庄应灼)</label>
+          <input id="name-zhuangyingzhuo" type="text" maxlength="10" placeholder="留空默认：庄应灼" />
+        </div>
+        <div class="actions">
+          <a id="open-zhuangyingzhuo" class="btn primary" href="zhuangyingzhuo.html">立即预览</a>
+          <button class="btn" type="button" data-copy="zhuangyingzhuo">复制链接</button>
+        </div>
+      </article>
+
+      <article class="card mom">
+        <div class="card-tag">LOVE.LINK // FAMILY 01</div>
+        <h2>致 妈妈 · 暖金星河版</h2>
+        <p>暖金香槟 × 温柔玫粉 × 极光蓝，高权重 3D 霓虹爱心星轨弹与鎏金星瀑，循环点亮「妈妈新年快乐」「健康平安」「永远年轻」。</p>
+        <div class="tags">
+          <span class="chip">专属霓虹爱心弹</span>
+          <span class="chip">暖金星河配色</span>
+          <span class="chip">家人专属祝福</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-mom">可选覆盖称呼 (?to=昵称，留空为最爱的妈妈)</label>
+          <input id="name-mom" type="text" maxlength="10" placeholder="留空默认：最爱的妈妈" />
+        </div>
+        <div class="actions">
+          <a id="open-mom" class="btn primary" href="mom.html">立即预览</a>
+          <button class="btn" type="button" data-copy="mom">复制链接</button>
+        </div>
+      </article>
+
+      <article class="card dad">
+        <div class="card-tag">HOME.LINK // FAMILY 02</div>
+        <h2>致 爸爸 · 鎏金御空版</h2>
+        <p>沉稳深空蓝 × 鎏金御空 × 量子电青，高权重鎏金星瀑与 3D 双全息环，循环点亮「爸爸新年快乐」「身体健康」「万事顺意」。</p>
+        <div class="tags">
+          <span class="chip">鎏金星瀑烟花</span>
+          <span class="chip">星瀚御空配色</span>
+          <span class="chip">家人专属祝福</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-dad">可选覆盖称呼 (?to=昵称，留空为最爱的爸爸)</label>
+          <input id="name-dad" type="text" maxlength="10" placeholder="留空默认：最爱的爸爸" />
+        </div>
+        <div class="actions">
+          <a id="open-dad" class="btn primary" href="dad.html">立即预览</a>
+          <button class="btn" type="button" data-copy="dad">复制链接</button>
+        </div>
+      </article>
     </section>
 
     <footer>
@@ -424,6 +544,10 @@
         { key: "brother", file: "brother.html" },
         { key: "fuyuanyu", file: "fuyuanyu.html" },
         { key: "hejiamin", file: "hejiamin.html" },
+        { key: "wuweicheng", file: "wuweicheng.html" },
+        { key: "zhuangyingzhuo", file: "zhuangyingzhuo.html" },
+        { key: "mom", file: "mom.html" },
+        { key: "dad", file: "dad.html" },
       ];
 
       const toastEl = document.getElementById("toast");
