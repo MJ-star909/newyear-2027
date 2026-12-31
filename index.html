@@ -23,6 +23,8 @@
       --aurora: #00ffa3;
       --sunlit: #38e8ff;
       --peach: #ff5ea8;
+      --sky: #38bdf8;
+      --orchid: #e879f9;
       --font-ui: "Orbitron", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-mono: "Consolas", "SFMono-Regular", "Menlo", monospace;
     }
@@ -187,6 +189,10 @@
       border-color: rgba(255, 215, 0, 0.56);
       box-shadow: 0 8px 34px rgba(255, 0, 127, 0.20), 0 0 18px rgba(0, 245, 255, 0.16);
     }
+    .card.zhouzimo {
+      border-color: rgba(56, 189, 248, 0.52);
+      box-shadow: 0 8px 32px rgba(232, 121, 249, 0.18), 0 0 16px rgba(56, 189, 248, 0.14);
+    }
 
     .card-tag {
       font-family: var(--font-mono);
@@ -206,6 +212,7 @@
     .mengqun .card-tag { color: var(--aurora); }
     .huangyiqing .card-tag { color: var(--peach); }
     .moments .card-tag { color: var(--gold); }
+    .zhouzimo .card-tag { color: var(--sky); }
 
     .card h2 {
       font-size: 21px;
@@ -268,6 +275,7 @@
     .mengqun .input-wrap input:focus { border-color: var(--aurora); box-shadow: 0 0 10px rgba(0, 255, 163, 0.35); }
     .huangyiqing .input-wrap input:focus { border-color: var(--peach); box-shadow: 0 0 10px rgba(255, 94, 168, 0.35); }
     .moments .input-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 215, 0, 0.40); }
+    .zhouzimo .input-wrap input:focus { border-color: var(--orchid); box-shadow: 0 0 10px rgba(232, 121, 249, 0.38); }
 
     .actions {
       display: grid;
@@ -342,6 +350,10 @@
     .moments .btn.primary {
       background: linear-gradient(135deg, rgba(0, 245, 255, 0.32), rgba(255, 0, 127, 0.34), rgba(255, 215, 0, 0.28));
       border-color: var(--gold);
+    }
+    .zhouzimo .btn.primary {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(232, 121, 249, 0.32));
+      border-color: var(--sky);
     }
 
     .toast {
@@ -614,6 +626,25 @@
           <button class="btn" type="button" data-copy="moments">复制链接</button>
         </div>
       </article>
+
+      <article class="card zhouzimo">
+        <div class="card-tag">NEBULA.LINK // MUSIC EDITION 03</div>
+        <h2>致 周子莫 · 幻夜星蓝音乐版</h2>
+        <p>曜紫星蓝 × 霓虹绯紫 × 鎏金星穹，内置 G 大调 118 BPM 原创背景音乐与新版手机/微信音频解锁引擎，循环点亮「致 周子莫」「前程璀璨」。</p>
+        <div class="tags">
+          <span class="chip">含背景音乐+音效</span>
+          <span class="chip">幻夜星蓝配色</span>
+          <span class="chip">G 大调 118BPM</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-zhouzimo">可选覆盖昵称 (?to=昵称，留空为周子莫)</label>
+          <input id="name-zhouzimo" type="text" maxlength="10" placeholder="留空默认：周子莫" />
+        </div>
+        <div class="actions">
+          <a id="open-zhouzimo" class="btn primary" href="zhouzimo.html">立即预览</a>
+          <button class="btn" type="button" data-copy="zhouzimo">复制链接</button>
+        </div>
+      </article>
     </section>
 
     <footer>
@@ -641,6 +672,7 @@
         { key: "mengqun", file: "mengqun.html" },
         { key: "huangyiqing", file: "huangyiqing.html" },
         { key: "moments", file: "moments.html" },
+        { key: "zhouzimo", file: "zhouzimo.html" },
       ];
 
       const toastEl = document.getElementById("toast");
