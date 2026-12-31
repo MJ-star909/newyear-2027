@@ -352,7 +352,7 @@
 <div class="hint-wrap ui-chrome">
   <div id="hintPill" class="needs-audio" role="button" tabindex="0">
     <span class="hint-spark"></span>
-    <span id="hintText">轻点开启《天份》与烟花 · 长按蓄力齐放 · 拖动看 3D 鲸鱼</span>
+    <span id="hintText">轻点开启星海轻音乐与烟花 · 长按蓄力齐放 · 拖动看 3D 鲸鱼</span>
   </div>
 </div>
 
@@ -572,10 +572,10 @@
         hintText.textContent = "轻点放 3D 烟花 · 长按蓄力齐放 · 拖动环绕鲸鱼";
       } else if (this.userMuted) {
         hintPill.classList.remove("needs-audio");
-        hintText.textContent = "音乐已静音 · 点右上角可重开《天份》";
+        hintText.textContent = "音乐已静音 · 点右上角可重开轻音乐";
       } else {
         hintPill.classList.add("needs-audio");
-        hintText.textContent = "轻点开启《天份》与烟花 · 长按蓄力齐放 · 拖动看 3D 鲸鱼";
+        hintText.textContent = "轻点开启星海轻音乐与烟花 · 长按蓄力齐放 · 拖动看 3D 鲸鱼";
       }
     },
 
@@ -606,7 +606,7 @@
         }
       }
       if (bgmEl) {
-        bgmEl.volume = 0.62;
+        bgmEl.volume = 0.72;
         const bp = bgmEl.play();
         if (bp && bp.then) {
           bp.then(() => {
@@ -2347,7 +2347,7 @@
         explodeFirework(m.drawX + m.drawW * 0.78, m.drawY + m.drawH * 0.19, "magenta", "palm", 1.32, true);
       }},
       { at: 15.5, fn: () => {
-        // Big finale volley aligned with 《天份》 climax!
+        // Big finale volley aligned with light music climax!
         const m = getSceneMetrics();
         whale.triggerResonance();
         explodeFirework(m.drawX + m.drawW * 0.15, m.drawY + m.drawH * 0.26, "gold", "neural", 1.45, true);
