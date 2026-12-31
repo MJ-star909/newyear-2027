@@ -20,6 +20,9 @@
       --amber: #ff9e00;
       --warmgold: #ffd166;
       --royal: #ffc300;
+      --aurora: #00ffa3;
+      --sunlit: #38e8ff;
+      --peach: #ff5ea8;
       --font-ui: "Orbitron", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-mono: "Consolas", "SFMono-Regular", "Menlo", monospace;
     }
@@ -172,6 +175,14 @@
       border-color: rgba(255, 195, 0, 0.46);
       box-shadow: 0 8px 30px rgba(0, 229, 255, 0.14);
     }
+    .card.mengqun {
+      border-color: rgba(0, 255, 163, 0.48);
+      box-shadow: 0 8px 30px rgba(0, 255, 163, 0.16);
+    }
+    .card.huangyiqing {
+      border-color: rgba(255, 94, 168, 0.48);
+      box-shadow: 0 8px 30px rgba(56, 232, 255, 0.16);
+    }
 
     .card-tag {
       font-family: var(--font-mono);
@@ -188,6 +199,8 @@
     .zhuangyingzhuo .card-tag { color: var(--amber); }
     .mom .card-tag { color: var(--warmgold); }
     .dad .card-tag { color: var(--royal); }
+    .mengqun .card-tag { color: var(--aurora); }
+    .huangyiqing .card-tag { color: var(--peach); }
 
     .card h2 {
       font-size: 21px;
@@ -247,6 +260,8 @@
     .zhuangyingzhuo .input-wrap input:focus { border-color: var(--amber); box-shadow: 0 0 10px rgba(255, 158, 0, 0.35); }
     .mom .input-wrap input:focus { border-color: var(--warmgold); box-shadow: 0 0 10px rgba(255, 209, 102, 0.35); }
     .dad .input-wrap input:focus { border-color: var(--royal); box-shadow: 0 0 10px rgba(255, 195, 0, 0.35); }
+    .mengqun .input-wrap input:focus { border-color: var(--aurora); box-shadow: 0 0 10px rgba(0, 255, 163, 0.35); }
+    .huangyiqing .input-wrap input:focus { border-color: var(--peach); box-shadow: 0 0 10px rgba(255, 94, 168, 0.35); }
 
     .actions {
       display: grid;
@@ -309,6 +324,14 @@
     .dad .btn.primary {
       background: linear-gradient(135deg, rgba(255, 195, 0, 0.32), rgba(0, 229, 255, 0.28));
       border-color: var(--royal);
+    }
+    .mengqun .btn.primary {
+      background: linear-gradient(135deg, rgba(0, 255, 163, 0.32), rgba(0, 229, 255, 0.28));
+      border-color: var(--aurora);
+    }
+    .huangyiqing .btn.primary {
+      background: linear-gradient(135deg, rgba(255, 94, 168, 0.34), rgba(56, 232, 255, 0.28));
+      border-color: var(--peach);
     }
 
     .toast {
@@ -524,6 +547,44 @@
           <button class="btn" type="button" data-copy="dad">复制链接</button>
         </div>
       </article>
+
+      <article class="card mengqun">
+        <div class="card-tag">AURORA.LINK // MUSIC EDITION 01</div>
+        <h2>致 蒙群 · 极光翡翠音乐版</h2>
+        <p>极光绿 × 冰青 × 鎏金星云，内置 D 大调 120 BPM 原创赛博背景音乐与升级星火烟花音效，循环点亮「致 蒙群」「万事胜意」。</p>
+        <div class="tags">
+          <span class="chip">含背景音乐+音效</span>
+          <span class="chip">极光翡翠配色</span>
+          <span class="chip">D 大调 120BPM</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-mengqun">可选覆盖昵称 (?to=昵称，留空为蒙群)</label>
+          <input id="name-mengqun" type="text" maxlength="10" placeholder="留空默认：蒙群" />
+        </div>
+        <div class="actions">
+          <a id="open-mengqun" class="btn primary" href="mengqun.html">立即预览</a>
+          <button class="btn" type="button" data-copy="mengqun">复制链接</button>
+        </div>
+      </article>
+
+      <article class="card huangyiqing">
+        <div class="card-tag">SUNLIT.LINK // MUSIC EDITION 02</div>
+        <h2>致 黄怡晴 · 晴空幻霓音乐版</h2>
+        <p>晴空蓝 × 蜜桃粉 × 香槟金，内置 C 大调 116 BPM 梦幻星光背景音乐与升级音效，专属 3D 霓虹爱心烟花，点亮「致 黄怡晴」「怡然晴朗」。</p>
+        <div class="tags">
+          <span class="chip">含背景音乐+音效</span>
+          <span class="chip">专属霓虹爱心弹</span>
+          <span class="chip">C 大调 116BPM</span>
+        </div>
+        <div class="input-wrap">
+          <label for="name-huangyiqing">可选覆盖昵称 (?to=昵称，留空为黄怡晴)</label>
+          <input id="name-huangyiqing" type="text" maxlength="10" placeholder="留空默认：黄怡晴" />
+        </div>
+        <div class="actions">
+          <a id="open-huangyiqing" class="btn primary" href="huangyiqing.html">立即预览</a>
+          <button class="btn" type="button" data-copy="huangyiqing">复制链接</button>
+        </div>
+      </article>
     </section>
 
     <footer>
@@ -548,6 +609,8 @@
         { key: "zhuangyingzhuo", file: "zhuangyingzhuo.html" },
         { key: "mom", file: "mom.html" },
         { key: "dad", file: "dad.html" },
+        { key: "mengqun", file: "mengqun.html" },
+        { key: "huangyiqing", file: "huangyiqing.html" },
       ];
 
       const toastEl = document.getElementById("toast");
